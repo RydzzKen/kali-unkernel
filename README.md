@@ -12,7 +12,7 @@ Butuh Node (disarankan 24 atau lebih baru), npm, curl.
     sh kali-uk
 
 User: `kali`, sudo tanpa password. Keluar dengan `poweroff`.
-Perubahan disimpan di `~/.kali-uk/data.img`.
+Default mode live (tidak disimpan). Untuk menyimpan: `sh kali-uk --data kali.img`
 
 ## Isi
 
