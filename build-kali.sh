@@ -23,8 +23,8 @@ cd unkernel
 docker build --platform linux/arm64 --build-arg U="$U" -t kali-uk - <<'DOCKER'
 FROM kalilinux/kali-rolling
 ARG U
-RUN apt-get update && apt-get install -y sudo zsh kali-defaults zsh-autosuggestions zsh-syntax-highlighting command-not-found nmap sqlmap curl wget whois dnsutils netcat-openbsd ffuf git && apt-get update && apt-get clean
-RUN useradd -m -u 1000 -s /usr/bin/zsh -G sudo "$U" \
+RUN apt-get update && apt-get install -y sudo zsh kali-defaults bash-completion zsh-autosuggestions zsh-syntax-highlighting command-not-found nmap sqlmap curl wget whois dnsutils netcat-openbsd ffuf git && apt-get update && apt-get clean
+RUN useradd -m -u 1000 -s /bin/bash -G sudo "$U" \
  && echo "$U ALL=(ALL) NOPASSWD: ALL" > /etc/sudoers.d/kw-user \
  && chmod 440 /etc/sudoers.d/kw-user
 DOCKER
