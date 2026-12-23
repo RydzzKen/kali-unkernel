@@ -1,0 +1,6 @@
+unkernel/
+*.erofs
+*.ext4
+*.img
+*.tar.*
+SHA256SUMS
