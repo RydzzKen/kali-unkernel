@@ -2,16 +2,16 @@
 # Pemakaian: sh kali-uk [--data FILE]   (tanpa --data = mode live)
 set -eu
 VERSI="0.3.0-261211-8c60aa6"
-RILIS="https://github.com/RydzzKen/kali-unkernel/releases/download/v0.2.0"
+RILIS="https://github.com/RydzzKen/kali-unkernel/releases/download/v0.3.0"
 DIR="$HOME/.kali-uk"
 mkdir -p "$DIR"
 
-if [ ! -f "$DIR/kali-v0.2.0.erofs" ]; then
+if [ ! -f "$DIR/kali-v0.3.0.erofs" ]; then
   tmp="$DIR/unduh"; mkdir -p "$tmp"
-  curl -fL -o "$tmp/kali-v0.2.0.erofs" "$RILIS/kali.erofs"
+  curl -fL -o "$tmp/kali.erofs" "$RILIS/kali.erofs"
   curl -fL -o "$tmp/SHA256SUMS" "$RILIS/SHA256SUMS"
   (cd "$tmp" && sha256sum -c SHA256SUMS)
-  mv "$tmp/kali-v0.2.0.erofs" "$DIR/kali-v0.2.0.erofs"; rm -rf "$tmp"
+  mv "$tmp/kali.erofs" "$DIR/kali-v0.3.0.erofs"; rm -rf "$tmp"
 fi
 
 # Termux melarang hard link, jadi disk data dibuat sendiri
@@ -27,5 +27,5 @@ if [ -n "${TERMUX_VERSION:-}" ] && [ -n "$data" ] && [ ! -f "$data" ]; then
   mv "$data.tmp" "$data"
 fi
 
-exec npx --yes "unkernel@$VERSI" --distro "$DIR/kali-v0.2.0.erofs" \
+exec npx --yes "unkernel@$VERSI" --distro "$DIR/kali-v0.3.0.erofs" \
   --append "console=hvc0 rdinit=/init kw.user=kali" "$@"
